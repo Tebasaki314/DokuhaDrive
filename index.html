@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>読破ドライブ</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <main class="app">
+      <section class="reader" aria-label="集中リーダー">
+        <div class="reader-top">
+          <div>
+            <p class="eyebrow">Dokuha Drive</p>
+            <h1>読破ドライブ</h1>
+          </div>
+          <div class="stats">
+            <span id="readPercent">0%</span>
+            <span id="eta">--:--</span>
+          </div>
+        </div>
+
+        <div class="progress-shell" aria-hidden="true">
+          <div id="progressBar" class="progress-bar"></div>
+        </div>
+
+        <div class="stage" id="stage">
+          <div class="focus-mark"></div>
+          <div id="rsvpWord" class="rsvp-word">本文を貼り付け</div>
+          <div id="lineView" class="line-view" hidden></div>
+          <div id="contextView" class="context-view"></div>
+          <canvas id="noiseCanvas" class="noise-canvas" aria-hidden="true"></canvas>
+        </div>
+
+        <div class="transport" aria-label="再生操作">
+          <button id="backSentenceBtn" class="icon-button" title="文の先頭へ戻る">↶</button>
+          <button id="rewindBtn" class="icon-button" title="少し巻き戻し">−5</button>
+          <button id="playBtn" class="play-button">▶</button>
+          <button id="forwardBtn" class="icon-button" title="少し進む">+5</button>
+          <button id="fullscreenBtn" class="icon-button" title="集中フルスクリーン">⛶</button>
+        </div>
+      </section>
+
+      <aside class="panel" aria-label="設定">
+        <div class="panel-section">
+          <label for="sourceText">Kindleからコピーした本文 / TXT / EPUB</label>
+          <textarea id="sourceText" placeholder="ここに本文を貼り付けます。Kindleアプリで選択コピーできる範囲、DRMなしのテキスト、またはEPUBを読み込んでください。"></textarea>
+          <div class="file-row">
+            <input id="fileInput" type="file" accept=".txt,.md,.text,.epub,application/epub+zip">
+            <button id="loadBtn">読み込み</button>
+            <button id="sampleBtn">サンプル</button>
+          </div>
+          <p id="fileStatus" class="file-status">TXT、Markdown、DRMなしEPUBに対応。</p>
+        </div>
+
+        <div class="panel-section compact">
+          <label for="modeSelect">表示モード</label>
+          <select id="modeSelect">
+            <option value="rsvp">一点RSVP</option>
+            <option value="line">1行フォーカス</option>
+          </select>
+        </div>
+
+        <div class="panel-section compact">
+          <label for="wpmRange">速度 <span id="wpmValue">320</span> WPM</label>
+          <input id="wpmRange" type="range" min="120" max="720" step="10" value="320">
+        </div>
+
+        <div class="panel-grid">
+          <label class="toggle">
+            <input id="bgmToggle" type="checkbox">
+            <span>BGM</span>
+          </label>
+          <label class="toggle">
+            <input id="noiseToggle" type="checkbox">
+            <span>画面ノイズ</span>
+          </label>
+          <label class="toggle">
+            <input id="bionicToggle" type="checkbox" checked>
+            <span>語頭強調</span>
+          </label>
+          <label class="toggle">
+            <input id="strictToggle" type="checkbox" checked>
+            <span>離脱で停止</span>
+          </label>
+        </div>
+
+        <div class="panel-section compact">
+          <label for="sprintRange">集中スプリント <span id="sprintValue">15</span>分</label>
+          <input id="sprintRange" type="range" min="3" max="45" step="1" value="15">
+        </div>
+
+        <div class="panel-section compact">
+          <label for="positionRange">読書位置</label>
+          <input id="positionRange" type="range" min="0" max="0" step="1" value="0">
+        </div>
+
+        <div class="panel-section bookmarks">
+          <div class="section-title-row">
+            <h2>しおり</h2>
+            <span id="bookmarkCount">0件</span>
+          </div>
+          <div class="bookmark-actions">
+            <button id="saveBookmarkBtn">ここまで読んだ</button>
+            <button id="resumeBookmarkBtn">最新から再開</button>
+          </div>
+          <div id="bookmarkList" class="bookmark-list" aria-live="polite"></div>
+        </div>
+
+        <div class="panel-section notes">
+          <h2>今日のログ</h2>
+          <p id="sessionLog">まだ開始していません。</p>
+        </div>
+      </aside>
+    </main>
+
+    <script src="./jszip.min.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
